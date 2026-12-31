@@ -25,8 +25,24 @@ A person who signs in to the app.
 _Avoid_: Account, member, profile
 
 **Super Admin**:
-The **User** who oversees the whole app and can see every **Account**.
+The one **User** who oversees the whole app, and can see and change everything in every **Group** without belonging to it.
 _Avoid_: Owner, root, superuser
+
+**Group**:
+A set of **Users** together with the **Accounts** they share, such as Parents or Whole Family. Sharing a Group is the only way a **User** other than the **Super Admin** can see an **Account**.
+_Avoid_: Household, team, space, circle
+
+**Group Role**:
+What a **User** is within one **Group**: **Member** or **Viewer**. A **User** can have a different one in each **Group**, and the strongest applies to an **Account** reached through several.
+_Avoid_: Permission, access level
+
+**Member**:
+A **User** whose **Group Role** lets them see and change everything in the **Group**'s **Accounts**.
+_Avoid_: Admin, editor
+
+**Viewer**:
+A **User** whose **Group Role** lets them see the **Group**'s **Accounts** but not change them.
+_Avoid_: Guest, read-only user
 
 **Transaction**:
 A record, with a date and time, that changes the balance of an **Account**. It never lies in the future.
