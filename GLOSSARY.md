@@ -69,8 +69,12 @@ A **Transaction** that corrects an **Account**'s balance to match the real one. 
 _Avoid_: Correction, reconciliation
 
 **Category**:
-The one reason given for an Income or Expense **Transaction**, chosen from a shared two-level list, such as Transport > Fuel. Each Category belongs to either Income or Expense.
+The one reason given for an Income or Expense **Transaction**, chosen from a shared two-level list, such as Transport or Transport > Fuel. Each Category belongs to either Income or Expense.
 _Avoid_: Tag, label, type
+
+**Archived Category**:
+A **Category** no longer offered for new **Transactions**, whose past **Transactions** still count. It can be brought back into use.
+_Avoid_: Hidden category, deleted category
 
 **Label**:
 An optional marker from a list shared by every **User**, such as Tax Refundable. A **Transaction** can have several, whatever its **Transaction Type**.
