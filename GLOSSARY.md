@@ -20,6 +20,14 @@ _Avoid_: Closed account, deleted account
 The total, for each currency, of the **Accounts** a **User** has chosen to count as their own. Each **User** chooses separately, so two **Users** can see different totals.
 _Avoid_: Net worth, grand total
 
+**Credit Limit**:
+The most that can be owed on a Bank, Credit Card or Loan **Account**, such as an agreed overdraft. It is optional, and is never part of the balance.
+_Avoid_: Opening balance, spending limit
+
+**Available**:
+What can still be spent or drawn from an **Account**: its balance plus any **Credit Limit**. Below zero, the **Account** is overdrawn.
+_Avoid_: Remaining, headroom
+
 **User**:
 A person who signs in to the app.
 _Avoid_: Account, member, profile
@@ -51,6 +59,10 @@ _Avoid_: Entry, record, payment
 **Transaction Type**:
 What a **Transaction** is: Income, Expense, Transfer or Adjustment. A refund is Income, not a negative Expense.
 _Avoid_: Kind, category
+
+**Transfer**:
+A single **Transaction** that moves money from one **Account** to another, such as paying off a credit card. It is neither Income nor Expense.
+_Avoid_: Payment, repayment, linked transactions
 
 **Adjustment**:
 A **Transaction** that corrects an **Account**'s balance to match the real one. It is neither Income nor Expense.
