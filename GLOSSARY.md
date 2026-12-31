@@ -13,7 +13,7 @@ What sort of place an **Account** is: Bank, Cash, Credit Card, Loan, Investment 
 _Avoid_: Kind, category
 
 **Archived Account**:
-An **Account** no longer in use, such as a closed credit card, whose past **Transactions** still count. It can be brought back into use.
+An **Account** no longer in use, such as a closed credit card, whose past **Transactions** still count. Its **Scheduled Transactions** stop until it is brought back into use.
 _Avoid_: Closed account, deleted account
 
 **Overall Balance**:
@@ -81,5 +81,13 @@ An optional marker from a list shared by every **User**, such as Tax Refundable.
 _Avoid_: Tag, category
 
 **Scheduled Transaction**:
-A **Transaction** planned for the future, either once or repeating, such as wages, rent or a bill. It is set either to post automatically when due or to wait for a **User** to post it.
+An Income, Expense or **Transfer** planned for the future, either once or with a **Repeat**, such as wages, rent or a bill. It is set either to post automatically when due or to wait for a **User** to post it.
 _Avoid_: Recurring payment, standing order, subscription
+
+**Repeat**:
+The pattern a **Scheduled Transaction** follows, such as every 2 weeks. A one-off has none.
+_Avoid_: Frequency, recurrence, occurrence
+
+**Occurrence**:
+One due date of a **Scheduled Transaction**, such as the rent due on 1 March. It is either posted, which creates a **Transaction**, or skipped, and only once.
+_Avoid_: Repeat, instance
