@@ -17,7 +17,6 @@ Project-specific choices only. Where this file is silent, follow standard strict
 - Order the body: hooks → derived variables → effects → handlers → JSX.
 - Split a component when it passes 200 lines, or when it both fetches data and renders UI. The container fetches; the presentational component takes props.
 - At more than 4 boolean props, refactor to a variant enum or to compound components (`<Card><Card.Header/></Card>`).
-
 - Load and change data with TanStack Query. React Router only moves between pages: do not use its `loader` or `action`.
 - Build on shadcn/ui components and style with Tailwind CSS.
 
@@ -47,7 +46,7 @@ Reusable components extend the native element's attributes (e.g. `React.ButtonHT
 
 - Store amounts as `numeric(14,2)`, never as Postgres `money` or a floating-point type.
 - Carry amounts through code as decimal strings such as `"12.50"`, never as a JavaScript `number`. Do sums in Postgres.
-- Amount inputs accept only digits and one decimal point, with at most 2 decimal places. The server refuses anything else rather than rounding it.
+- Amount inputs accept only digits and one decimal point, with at most 2 decimal places. A typed balance may also be negative. The server refuses anything else rather than rounding it.
 
 ## Tooling
 
