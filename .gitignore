@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Terraform working folder and local state
+.terraform/
+*.tfstate
+*.tfstate.*
