@@ -89,5 +89,5 @@ The pattern a **Scheduled Transaction** follows, such as every 2 weeks. A one-of
 _Avoid_: Frequency, recurrence, occurrence
 
 **Occurrence**:
-One due date of a **Scheduled Transaction**, such as the rent due on 1 March. It is either posted, which creates a **Transaction**, or skipped, and only once.
+One time a **Scheduled Transaction** falls due, such as the rent due on 1 March. Its due date can be moved without affecting the others. It is either posted, which creates a **Transaction**, or skipped, and only once.
 _Avoid_: Repeat, instance
