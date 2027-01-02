@@ -1,0 +1,57 @@
+# PROTOTYPE - throwaway test of the home setup. Made-up data only.
+name: finance-test
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_DB: finance
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    ports: ["127.0.0.1:${DB_PORT:-55432}:5432"]
+    volumes:
+      - type: bind
+        source: ${DATA_DIR:?}/postgres
+        target: /var/lib/postgresql
+        bind:
+          # If the drive is not mounted, fail instead of starting an empty
+          # database on the microSD card.
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U app -d finance"]
+      interval: 5s
+      retries: 12
+  web:
+    build: ./web
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGHOST: db
+      PGUSER: app
+      PGDATABASE: finance
+      PGPASSWORD: ${DB_PASSWORD:?}
+    # localhost only: otherwise anyone on the network could skip Tailscale
+    # Serve and send their own identity headers.
+    ports: ["127.0.0.1:${WEB_PORT:-3100}:3000"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 5s
+      retries: 12
+  backup:
+    build: ./backup
+    profiles: [tools]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGHOST: db
+      PGUSER: app
+      PGDATABASE: finance
+      PGPASSWORD: ${DB_PASSWORD:?}
+      RESTIC_PASSWORD_FILE: /secrets/restic-password
+      RCLONE_CONFIG: /secrets/rclone.conf
+      NAS_REPO: ${NAS_REPO:?}
+      OFFSITE_REPO: ${OFFSITE_REPO:?}
+    # Writable because rclone saves refreshed sign-in tokens.
+    volumes: ["./secrets:/secrets"]

@@ -1,0 +1,9 @@
+[Unit]
+Description=Finance tracker test backup (prototype)
+After=finance-test.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@KIT_DIR@
+ExecStart=/usr/bin/docker compose run --rm -T backup

@@ -1,0 +1,9 @@
+[Unit]
+Description=Hourly finance tracker test backup (prototype)
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Finance tracker home setup test (prototype)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+# The drive is mounted with nofail, so boot does not wait for it. This does.
+RequiresMountsFor=@DATA_DIR@
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@KIT_DIR@
+ExecStart=/usr/bin/docker compose up -d --wait
+
+[Install]
+WantedBy=multi-user.target

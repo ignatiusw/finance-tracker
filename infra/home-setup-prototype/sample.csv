@@ -1,0 +1,5 @@
+occurred_at,account,type,category,amount,currency
+2026-01-05T09:00:00Z,Example Bank,Income,Wages,2500.00,AUD
+2026-01-06T02:15:00Z,Example Bank,Expense,Transport > Fuel,61.40,AUD
+2026-01-07T08:30:00Z,Example Cash,Expense,Food > Groceries,83.25,AUD
+2026-01-09T11:45:00Z,Example Travel Card,Expense,Food,150000,IDR

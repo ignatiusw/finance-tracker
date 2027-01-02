@@ -1,0 +1,26 @@
+// EXAMPLE to merge into the policy in the Tailscale admin page by hand.
+// Save a copy of the current policy first. Never commit the filled-in version.
+// An old allow-everything rule must be removed, or these limits do nothing.
+{
+  "groups": {
+    // Everyone who uses the finance app.
+    "group:finance": ["family-member@example.com"],
+    // Those who may also open Home Assistant. Add this after the first test.
+    // "group:home-assistant": ["family-member@example.com"],
+  },
+  "hosts": {
+    "pi": "100.64.0.1", // the Pi's own Tailscale address
+  },
+  "grants": [
+    // The owner keeps access to everything, including Home Assistant.
+    { "src": ["owner@example.com"], "dst": ["*"], "ip": ["*"] },
+    { "src": ["group:finance"], "dst": ["pi"], "ip": ["tcp:443"] },
+    // { "src": ["group:home-assistant"], "dst": ["pi"], "ip": ["tcp:8123"] },
+  ],
+  // Tailscale refuses to save the policy if any of these is not true.
+  // When Home Assistant is allowed, move "pi:8123" from deny to accept.
+  "tests": [
+    { "src": "owner@example.com", "accept": ["pi:443", "pi:8123", "pi:22"] },
+    { "src": "family-member@example.com", "accept": ["pi:443"], "deny": ["pi:8123", "pi:22", "pi:55432"] },
+  ],
+}
