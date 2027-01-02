@@ -29,7 +29,7 @@ What can still be spent or drawn from an **Account**: its balance plus any **Cre
 _Avoid_: Remaining, headroom
 
 **User**:
-A person who signs in to the app.
+A person the **Super Admin** has added to the app. Being able to reach the app does not make someone a User.
 _Avoid_: Account, member, profile
 
 **Super Admin**:
