@@ -91,3 +91,7 @@ _Avoid_: Frequency, recurrence, occurrence
 **Occurrence**:
 One time a **Scheduled Transaction** falls due, such as the rent due on 1 March. Its due date can be moved without affecting the others. It is either posted, which creates a **Transaction**, or skipped, and only once.
 _Avoid_: Repeat, instance
+
+**Import**:
+One file of past **Transactions** added together by a **User**. It can be undone as a whole.
+_Avoid_: Upload, load, sync
